@@ -1,0 +1,188 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    color: white;
+    margin-bottom: 40px;
+    font-size: 2.5em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Grid Layout untuk Desktop (8 kolom) */
+.members-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 20px;
+    grid-auto-rows: auto;
+}
+
+.leader-card {
+    grid-column: 1 / -1;
+}
+
+.role-card {
+    grid-column: span 2;
+}
+
+.anggota-card {
+    grid-column: span 1;
+}
+
+/* Member Card Styling */
+.member-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 120px;
+    padding: 20px;
+    text-align: center;
+}
+
+.member-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 16px rgba(0, 0, 0, 0.2);
+}
+
+.position {
+    font-size: 1.05em;
+    color: #333;
+    font-weight: 700;
+}
+
+/* RESPONSIVE DESIGN */
+
+/* 📱 MOBILE - 1 KOLOM (max-width: 576px) */
+@media (max-width: 576px) {
+    .members-grid {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    h1 {
+        font-size: 1.8em;
+    }
+
+    .member-card {
+        flex-direction: row;
+    }
+
+    .member-image {
+        width: 100px;
+        height: 100px;
+        flex-shrink: 0;
+    }
+
+    .member-info {
+        text-align: left;
+        padding: 12px;
+    }
+
+    .member-info h3 {
+        font-size: 0.95em;
+    }
+
+    .member-info .position {
+        font-size: 0.8em;
+    }
+
+    .member-info .contact {
+        font-size: 0.75em;
+    }
+
+    .role-card,
+    .anggota-card {
+        grid-column: auto !important;
+    }
+}
+
+/* 📲 TABLET - 4 KOLOM (577px to 992px) */
+@media (min-width: 577px) and (max-width: 992px) {
+    .members-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    h1 {
+        font-size: 2.2em;
+    }
+
+    .member-info {
+        padding: 12px;
+    }
+
+    .member-info h3 {
+        font-size: 0.95em;
+    }
+
+    .role-card {
+        grid-column: span 2;
+    }
+
+    .leader-card {
+        grid-column: 1 / -1;
+    }
+}
+
+/* 💻 LAPTOP/DESKTOP - 8 KOLOM (min-width: 993px) */
+@media (min-width: 993px) {
+    .members-grid {
+        grid-template-columns: repeat(8, 1fr);
+    }
+
+    h1 {
+        font-size: 2.5em;
+    }
+
+    .member-image {
+        height: 150px;
+    }
+
+    .member-info {
+        padding: 15px;
+    }
+}
+
+/* Animasi smooth */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.member-card {
+    animation: fadeIn 0.5s ease-out backwards;
+}
+
+.member-card:nth-child(1) { animation-delay: 0.05s; }
+.member-card:nth-child(2) { animation-delay: 0.1s; }
+.member-card:nth-child(3) { animation-delay: 0.15s; }
+.member-card:nth-child(4) { animation-delay: 0.2s; }
+.member-card:nth-child(5) { animation-delay: 0.25s; }
+.member-card:nth-child(6) { animation-delay: 0.3s; }
+.member-card:nth-child(7) { animation-delay: 0.35s; }
+.member-card:nth-child(8) { animation-delay: 0.4s; }
+.member-card:nth-child(n+9) { animation-delay: 0.45s; }
